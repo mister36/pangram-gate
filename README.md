@@ -8,26 +8,32 @@ Every commit message, PR body, markdown file, Slack / X / email MCP call and cha
 
 ## Install
 
-Get an API key at [pangram.com](https://www.pangram.com), then store it where both apps can read it:
+**1. Claude Code** (one command, from your shell):
+
+```sh
+claude plugin install pangram-gate --marketplace mister36/pangram-gate
+```
+
+Or inside a session: `/plugin marketplace add mister36/pangram-gate`, then `/plugin install pangram-gate@pangram-gate`.
+
+**1. Claude Desktop** (1.52386.0 or later for hooks in chats): in plugin settings, add the marketplace `mister36/pangram-gate` and install `pangram-gate`. Its hooks then run in chats, tasks and local Code sessions. Teams can require it by adding the marketplace to `allowedPluginMarketplaces` with `installationPreference: "required"` ([docs](https://claude.com/docs/third-party/claude-desktop/hooks)).
+
+**2. Add your Pangram key** (both apps read this file):
 
 ```sh
 mkdir -p ~/.config/pangram-gate && printf %s "$KEY" > ~/.config/pangram-gate/api_key && chmod 600 ~/.config/pangram-gate/api_key
 ```
 
-`PANGRAM_API_KEY` in the environment also works and wins over the file. Claude Desktop doesn't see your shell exports, so use the file there.
-
-**Claude Code**
-
-```
-/plugin marketplace add mister36/pangram-gate
-/plugin install pangram-gate@pangram-gate
-```
-
-**Claude Desktop** (1.52386.0 or later for hooks in chats)
-
-In the plugin settings, add the marketplace `mister36/pangram-gate` and install `pangram-gate`, or upload this folder as a plugin. Its hooks then run in chats, tasks and local Code sessions. Teams can make it mandatory by adding the marketplace to `allowedPluginMarketplaces` with `installationPreference: "required"` ([docs](https://claude.com/docs/third-party/claude-desktop/hooks)).
+`PANGRAM_API_KEY` in the environment also works and takes precedence over the file. Claude Desktop doesn't inherit your shell exports, so use the file there.
 
 Needs `python3` (3.8+) on PATH. No pip, no npm.
+
+### About the Pangram key
+
+- Create the key under **API / MCP** at [pangram.com/apikey](https://www.pangram.com/apikey).
+- The API is prepaid. A new account has a $0.00 API balance, and the free plan's web credits don't apply to it, so the first check returns `HTTP 402 Insufficient credits` until you add funds. The Add funds dialog takes custom amounts, and $5 went through.
+- Text costs $0.05 per 100 words. With the 50-word minimum, the cache and the default $2/day cap, everyday use costs cents.
+- Without a key, or with no balance, the gate fails open: the call goes through with a one-line warning. Set `PANGRAM_GATE_FAIL_CLOSED=1` to block in those cases.
 
 ## What it checks
 
@@ -86,10 +92,23 @@ Human text produces no output, so your normal permission prompts still apply. An
 | `PANGRAM_GATE_DISABLE` | off | turn the gate off |
 | `PANGRAM_GATE_MOCK` | off | offline heuristic scorer, no key needed |
 
+## Live results
+
+Checked against the real API (Pangram 4.2, `model: default`) on Dec 29, 2026:
+
+| Text | Pangram | pangram-gate |
+| --- | --- | --- |
+| Corporate AI apology, as a `git commit -m` | 100% AI | denied, with the flagged passage |
+| Same apology as a chat draft (`Stop` hook) | 100% AI | `decision: block` |
+| A 2007 Hacker News comment, as a Slack post | 0% (Human) | allowed, no output |
+| Huckleberry Finn, chapter 1, as a Slack post | 0% (Human) | allowed, no output |
+
+Pangram scores an LLM's attempt at a casual human-sounding rewrite as AI too. In practice the gate pushes Claude to write shorter and plainer, or to hand the wording back to you. Expect a few loops before something passes.
+
 ## Try it without a key
 
 ```sh
-python3 scripts/pangram_gate.py --demo            # blocks a corporate apology, passes the rewrite
+python3 scripts/pangram_gate.py --demo            # mock scorer: blocks a corporate apology, passes a rewrite
 echo "some draft" | python3 scripts/pangram_gate.py --check -
 ```
 
@@ -101,7 +120,7 @@ python3 -m unittest discover -s tests -v
 
 The suite runs the real hook as a subprocess against a local fake of Pangram's async API and checks the exact stdin/stdout contract, caching, threshold, spend cap, fail-open paths and extraction.
 
-`demo/render.py` regenerates the demo video from live mock-mode hook output.
+`demo/render.py` regenerates the demo video from mock-mode hook output (the offline heuristic scorer, not the live API).
 
 ## License
 
