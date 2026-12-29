@@ -58,7 +58,7 @@ Read-only MCP tools (`search_*`, `get_*`, `list_*`, ...) are never scored. Code,
 
 ```json
 {
-  "systemMessage": "pangram-gate ■ BLOCKED slack post message · 100% AI · threshold 50%",
+  "systemMessage": "■ 100% AI · BLOCKED by pangram-gate · slack post message (threshold 50%)",
   "hookSpecificOutput": {
     "hookEventName": "PreToolUse",
     "permissionDecision": "deny",

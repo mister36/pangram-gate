@@ -1,6 +1,6 @@
 {
   "name": "pangram-gate",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Blocks AI-sounding commits, PR bodies, markdown and Slack/X/email posts before Claude Code sends them, using Pangram's AI detection API.",
   "author": {
     "name": "Adam Achebe",
