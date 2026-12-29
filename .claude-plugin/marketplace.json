@@ -1,0 +1,11 @@
+{
+  "name": "pangram-gate",
+  "owner": { "name": "Adam Achebe", "url": "https://github.com/mister36" },
+  "plugins": [
+    {
+      "name": "pangram-gate",
+      "source": "./",
+      "description": "Blocks AI-sounding outbound prose before Claude Code sends it."
+    }
+  ]
+}

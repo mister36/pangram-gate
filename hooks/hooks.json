@@ -1,0 +1,28 @@
+{
+  "description": "pangram-gate: score outbound prose and chat drafts with Pangram, block the ones that read as AI-written",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|Write|Edit|MultiEdit|mcp__workspace__bash|mcp__.*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/scripts/pangram_gate.py\"",
+            "timeout": 60
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/scripts/pangram_gate.py\"",
+            "timeout": 60
+          }
+        ]
+      }
+    ]
+  }
+}
