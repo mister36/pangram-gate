@@ -103,6 +103,11 @@ Checked against the real API (Pangram 4.2, `model: default`) on Dec 29, 2026:
 | A 2007 Hacker News comment, as a Slack post | 0% (Human) | allowed, no output |
 | Huckleberry Finn, chapter 1, as a Slack post | 0% (Human) | allowed, no output |
 
+Also run inside the real Claude Code CLI (2.1.358), installed with the one-line command above. `claude plugin validate` passes. In a `claude -p` session, the model's replies came from a scripted local stand-in for the Anthropic API, and the Pangram calls were real:
+
+- `PreToolUse`: the apology `git commit` was denied, and Claude got the score and flagged passage back as the tool error. The human-written retry committed.
+- `Stop`: the AI draft was blocked once, Claude got the feedback, and the rewritten reply ended the turn with no second block or loop.
+
 Pangram scores an LLM's attempt at a casual human-sounding rewrite as AI too. In practice the gate pushes Claude to write shorter and plainer, or to hand the wording back to you. Expect a few loops before something passes.
 
 ## Try it without a key

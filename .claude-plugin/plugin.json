@@ -2,9 +2,23 @@
   "name": "pangram-gate",
   "version": "0.1.0",
   "description": "Blocks AI-sounding commits, PR bodies, markdown and Slack/X/email posts before Claude Code sends them, using Pangram's AI detection API.",
-  "author": { "name": "Adam Achebe", "url": "https://github.com/mister36" },
+  "author": {
+    "name": "Adam Achebe",
+    "url": "https://github.com/mister36"
+  },
   "homepage": "https://github.com/mister36/pangram-gate",
   "repository": "https://github.com/mister36/pangram-gate",
   "license": "MIT",
-  "keywords": ["hooks", "pangram", "ai-detection", "writing", "PreToolUse"]
+  "keywords": [
+    "hooks",
+    "pangram",
+    "ai-detection",
+    "writing",
+    "PreToolUse"
+  ],
+  "network": {
+    "hosts": [
+      "text.external-api.pangram.com"
+    ]
+  }
 }
