@@ -618,8 +618,10 @@ def score(label, raw, cfg):
 
 
 def _banner(label, verdict, cfg, cached):
-    return "pangram-gate \u25a0 BLOCKED %s \u00b7 %d%% AI \u00b7 threshold %d%%%s" % (
-        label, round(verdict["score"] * 100), round(cfg.threshold * 100), " \u00b7 cached" if cached else "")
+    top = verdict["flagged"][0]["text"] if verdict.get("flagged") else ""
+    return "pangram-gate \u25a0 BLOCKED %s \u00b7 %d%% AI \u00b7 threshold %d%%%s%s" % (
+        label, round(verdict["score"] * 100), round(cfg.threshold * 100), " \u00b7 cached" if cached else "",
+        "\n  flagged: \u201c%s\u201d" % _snip(top, 90) if top else "")
 
 
 def _pass_note(label, verdict, cfg, cached):
